@@ -46,6 +46,7 @@
 }}
 <details class="fpf-collapsible" id="{{uniqid}}" {{#expanded}}open{{/expanded}}>
     <summary class="fpf-bar">
+        <span class="fpf-bar-toggle" aria-hidden="true">{{#pix}} t/expandedchevron, core {{/pix}}</span>
         <span class="fpf-bar-title">{{title}}</span>
         {{#hassummarytotal}}
         <span class="fpf-bar-info">
@@ -64,7 +65,6 @@
             <span class="fpf-badge" data-region="fpf-bar-forums-count"></span>
         </span>
         <a class="fpf-help" href="{{helpurl}}">{{#str}} help, block_fpfacilitador {{/str}}</a>
-        <span class="fpf-bar-toggle" aria-hidden="true"></span>
     </summary>
     <div class="block_fpfacilitador-content">
         {{#inactivity}}

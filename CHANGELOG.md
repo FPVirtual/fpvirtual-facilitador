@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.2.1 — 2026-12-16
+
+- El icono para plegar/desplegar el bloque pasa a la izquierda del título, con el mismo chevron y
+  un tamaño similar al de las secciones del curso (antes era un triángulo pequeño a la derecha).
+
 ## 0.2 — 2026-12-16
 
 - **Inactividad corregida**: solo alumnado real. Se excluye a quien tenga un nombre de usuario con

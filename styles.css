@@ -162,7 +162,7 @@
 }
 .block_fpfacilitador .fpf-bar-title {
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 1.15rem;
 }
 .block_fpfacilitador .fpf-bar-info {
     font-size: 0.82rem;
@@ -176,13 +176,33 @@
     margin-left: auto;
     font-size: 0.72rem;
 }
-.block_fpfacilitador .fpf-bar-toggle::before {
-    content: "\25B8";
-    display: inline-block;
+/* Chevron a la izquierda del título, como el de las secciones del curso. */
+.block_fpfacilitador .fpf-bar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-right: -0.4rem;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: inherit;
+}
+.block_fpfacilitador .fpf-bar:hover .fpf-bar-toggle {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+.block_fpfacilitador .fpf-bar-toggle .icon {
+    margin: 0;
+    width: 1rem;
+    height: 1rem;
+    font-size: 1rem;
+    line-height: 1rem;
+    transform: rotate(-90deg);
     transition: transform 0.15s;
 }
-.block_fpfacilitador .fpf-collapsible[open] .fpf-bar-toggle::before {
-    transform: rotate(90deg);
+.block_fpfacilitador .fpf-collapsible[open] .fpf-bar-toggle .icon {
+    transform: none;
 }
 .block_fpfacilitador .fpf-collapsible[open] > .fpf-bar {
     margin-bottom: 0.75rem;
