@@ -40,6 +40,9 @@ class provider implements
     /** @var string Preferencia de consulta automática de foros. */
     public const PREF_FORUMS_AUTO = 'block_fpfacilitador_forums_auto';
 
+    /** @var string Preferencia de bloque plegado. */
+    public const PREF_COLLAPSED = 'block_fpfacilitador_collapsed';
+
     /**
      * Datos que guarda el plugin.
      *
@@ -57,7 +60,13 @@ class provider implements
             'timecreated' => 'privacy:metadata:notice:timecreated',
             'timesent' => 'privacy:metadata:notice:timesent',
         ], 'privacy:metadata:notice');
+        $collection->add_database_table('block_fpfacilitador_seen', [
+            'userid' => 'privacy:metadata:seen:userid',
+            'courseid' => 'privacy:metadata:seen:courseid',
+            'timeseen' => 'privacy:metadata:seen:timeseen',
+        ], 'privacy:metadata:seen');
         $collection->add_user_preference(self::PREF_FORUMS_AUTO, 'privacy:metadata:preference:forumsauto');
+        $collection->add_user_preference(self::PREF_COLLAPSED, 'privacy:metadata:preference:collapsed');
         return $collection;
     }
 
@@ -74,6 +83,10 @@ class provider implements
                  WHERE n.studentid = :studentid OR n.senderid = :senderid";
         $contextlist = new contextlist();
         $contextlist->add_from_sql($sql, ['level' => CONTEXT_COURSE, 'studentid' => $userid, 'senderid' => $userid]);
+        $contextlist->add_from_sql("SELECT ctx.id
+                                      FROM {context} ctx
+                                      JOIN {block_fpfacilitador_seen} s ON s.courseid = ctx.instanceid AND ctx.contextlevel = :level
+                                     WHERE s.userid = :userid", ['level' => CONTEXT_COURSE, 'userid' => $userid]);
         return $contextlist;
     }
 
@@ -91,6 +104,8 @@ class provider implements
         $userlist->add_from_sql('studentid', "SELECT studentid FROM {block_fpfacilitador_notice} WHERE courseid = :courseid",
             $params);
         $userlist->add_from_sql('senderid', "SELECT senderid FROM {block_fpfacilitador_notice} WHERE courseid = :courseid",
+            $params);
+        $userlist->add_from_sql('userid', "SELECT userid FROM {block_fpfacilitador_seen} WHERE courseid = :courseid",
             $params);
     }
 
@@ -125,6 +140,13 @@ class provider implements
                     [get_string('pluginname', 'block_fpfacilitador'), get_string('notices', 'block_fpfacilitador')],
                     (object) ['notices' => $data]);
             }
+            $seen = $DB->get_field('block_fpfacilitador_seen', 'timeseen',
+                ['userid' => $userid, 'courseid' => $context->instanceid]);
+            if ($seen !== false) {
+                writer::with_context($context)->export_data(
+                    [get_string('pluginname', 'block_fpfacilitador'), get_string('enrolments', 'block_fpfacilitador')],
+                    (object) ['timeseen' => transform::datetime($seen)]);
+            }
         }
     }
 
@@ -134,10 +156,16 @@ class provider implements
      * @param int $userid
      */
     public static function export_user_preferences(int $userid) {
-        $value = get_user_preferences(self::PREF_FORUMS_AUTO, null, $userid);
-        if ($value !== null) {
-            writer::export_user_preference('block_fpfacilitador', self::PREF_FORUMS_AUTO,
-                transform::yesno($value), get_string('privacy:metadata:preference:forumsauto', 'block_fpfacilitador'));
+        $prefs = [
+            self::PREF_FORUMS_AUTO => 'privacy:metadata:preference:forumsauto',
+            self::PREF_COLLAPSED => 'privacy:metadata:preference:collapsed',
+        ];
+        foreach ($prefs as $name => $string) {
+            $value = get_user_preferences($name, null, $userid);
+            if ($value !== null) {
+                writer::export_user_preference('block_fpfacilitador', $name,
+                    transform::yesno($value), get_string($string, 'block_fpfacilitador'));
+            }
         }
     }
 
@@ -151,6 +179,7 @@ class provider implements
 
         if ($context instanceof \context_course) {
             $DB->delete_records('block_fpfacilitador_notice', ['courseid' => $context->instanceid]);
+            $DB->delete_records('block_fpfacilitador_seen', ['courseid' => $context->instanceid]);
         }
     }
 
@@ -168,6 +197,7 @@ class provider implements
                 $DB->delete_records_select('block_fpfacilitador_notice',
                     'courseid = :courseid AND (studentid = :studentid OR senderid = :senderid)',
                     ['courseid' => $context->instanceid, 'studentid' => $userid, 'senderid' => $userid]);
+                $DB->delete_records('block_fpfacilitador_seen', ['courseid' => $context->instanceid, 'userid' => $userid]);
             }
         }
     }
@@ -190,5 +220,8 @@ class provider implements
         $DB->delete_records_select('block_fpfacilitador_notice',
             "courseid = :courseid AND (studentid $insql OR senderid $insql2)",
             ['courseid' => $context->instanceid] + $inparams + $inparams2);
+        [$insql3, $inparams3] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'v');
+        $DB->delete_records_select('block_fpfacilitador_seen', "courseid = :courseid AND userid $insql3",
+            ['courseid' => $context->instanceid] + $inparams3);
     }
 }

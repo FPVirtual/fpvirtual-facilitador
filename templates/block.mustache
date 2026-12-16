@@ -17,13 +17,21 @@
 {{!
     @template block_fpfacilitador/block
 
-    Contenido del bloque: entradas «Inactividad» (solo en cursos) y «Foros».
+    Contenido del bloque, plegable en una única línea.
+
+    - Curso normal: «Inactividad» del curso y «Foros».
+    - Curso de jefaturas: «Inactividad del centro» y «Foros».
+    - Área personal: solo «Foros».
 
     Example context (json):
     {
         "uniqid": "fpfacilitador123",
-        "iscourse": true,
+        "title": "Facilitador FP Virtual",
+        "expanded": true,
+        "hassummarytotal": true,
+        "summarytotal": 3,
         "forumsauto": false,
+        "helpurl": "#",
         "inactivity": {
             "total": 3,
             "url": "#",
@@ -33,50 +41,129 @@
                 {"filter": "never", "label": "Nunca han accedido", "count": 1, "hascount": true, "url": "#"}
             ]
         },
-        "helpurl": "#",
         "footer": {"release": "0.1", "licensename": "CC BY-NC-SA 4.0", "licenseurl": "#", "licenseicon": "#"}
     }
 }}
-<div class="block_fpfacilitador-content" id="{{uniqid}}">
-    <a class="fpf-help" href="{{helpurl}}">{{#str}} help, block_fpfacilitador {{/str}}</a>
-    {{#iscourse}}
-    <section class="fpf-entry fpf-entry-inactivity">
-        <h3 class="fpf-entry-title">{{#str}} inactivity, block_fpfacilitador {{/str}}</h3>
-        <p class="fpf-muted">{{#str}} inactivity_desc, block_fpfacilitador {{/str}}</p>
+<details class="fpf-collapsible" id="{{uniqid}}" {{#expanded}}open{{/expanded}}>
+    <summary class="fpf-bar">
+        <span class="fpf-bar-title">{{title}}</span>
+        {{#hassummarytotal}}
+        <span class="fpf-bar-info">
+            {{#str}} inactivity, block_fpfacilitador {{/str}}
+            <span class="fpf-badge {{#summarytotal}}fpf-badge-alert{{/summarytotal}}">{{summarytotal}}</span>
+        </span>
+        {{/hassummarytotal}}
+        {{#enrolments}}{{#hasnew}}
+        <span class="fpf-bar-info">
+            {{#str}} enrolments_new, block_fpfacilitador {{/str}}
+            <span class="fpf-badge fpf-badge-new">{{newcount}}</span>
+        </span>
+        {{/hasnew}}{{/enrolments}}
+        <span class="fpf-bar-info" data-region="fpf-bar-forums" hidden>
+            {{#str}} forums, block_fpfacilitador {{/str}}
+            <span class="fpf-badge" data-region="fpf-bar-forums-count"></span>
+        </span>
+        <a class="fpf-help" href="{{helpurl}}">{{#str}} help, block_fpfacilitador {{/str}}</a>
+        <span class="fpf-bar-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="block_fpfacilitador-content">
         {{#inactivity}}
-        <ul class="fpf-counts">
-            {{#filters}}
-            <li>
-                <a href="{{url}}" class="fpf-count-link">
-                    <span class="fpf-count-label">{{label}}</span>
-                    <span class="fpf-badge {{#hascount}}fpf-badge-alert{{/hascount}}">{{count}}</span>
-                </a>
-            </li>
-            {{/filters}}
-        </ul>
-        <a href="{{url}}" class="btn btn-primary btn-sm">{{#str}} openinactivity, block_fpfacilitador {{/str}}</a>
+        <section class="fpf-entry fpf-entry-inactivity">
+            <h3 class="fpf-entry-title">{{#str}} inactivity, block_fpfacilitador {{/str}}</h3>
+            <p class="fpf-muted">{{#str}} inactivity_desc, block_fpfacilitador {{/str}}</p>
+            <ul class="fpf-counts">
+                {{#filters}}
+                <li>
+                    <a href="{{url}}" class="fpf-count-link">
+                        <span class="fpf-count-label">{{label}}</span>
+                        <span class="fpf-badge {{#hascount}}fpf-badge-alert{{/hascount}}">{{count}}</span>
+                    </a>
+                </li>
+                {{/filters}}
+            </ul>
+            <a href="{{url}}" class="btn btn-primary btn-sm">{{#str}} openinactivity, block_fpfacilitador {{/str}}</a>
+        </section>
         {{/inactivity}}
-    </section>
-    {{/iscourse}}
-    <section class="fpf-entry fpf-entry-forums" data-region="fpf-forums">
-        <h3 class="fpf-entry-title">{{#str}} forums, block_fpfacilitador {{/str}}</h3>
-        <p class="fpf-muted">{{#str}} forums_desc, block_fpfacilitador {{/str}}</p>
-        <div class="fpf-tools">
-            <button type="button" class="btn btn-primary btn-sm" data-action="fpf-forums-start">{{#str}} forums_check, block_fpfacilitador {{/str}}</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-action="fpf-forums-cancel" hidden>{{#str}} cancel {{/str}}</button>
-            <select class="custom-select form-select fpf-select" data-action="fpf-forums-filter" aria-label="{{#str}} forums_show, block_fpfacilitador {{/str}}">
-                <option value="pending">{{#str}} forums_filter_pending, block_fpfacilitador {{/str}}</option>
-                <option value="all">{{#str}} forums_filter_all, block_fpfacilitador {{/str}}</option>
-            </select>
-        </div>
-        <label class="fpf-check">
-            <input type="checkbox" data-action="fpf-forums-auto" {{#forumsauto}}checked{{/forumsauto}}>
-            {{#str}} forums_auto, block_fpfacilitador {{/str}}
-        </label>
-        <p class="fpf-summary" data-region="fpf-forums-summary"></p>
-        <p class="fpf-muted" data-region="fpf-forums-status" role="status" aria-live="polite"></p>
-        <div class="fpf-forums-results" data-region="fpf-forums-results"></div>
-        <p class="fpf-muted fpf-small">{{#str}} forums_note, block_fpfacilitador {{/str}}</p>
-    </section>
-    {{#footer}}{{> block_fpfacilitador/footer }}{{/footer}}
-</div>
+        {{#enrolments}}
+        <section class="fpf-entry fpf-entry-enrolments" data-region="fpf-enrolments">
+            <h3 class="fpf-entry-title">{{#str}} enrolments, block_fpfacilitador {{/str}}</h3>
+            {{#hasnew}}
+            <p class="fpf-new-notice">{{#str}} enrolments_newnotice, block_fpfacilitador, {{newcount}} {{/str}}</p>
+            {{/hasnew}}
+            {{^hasnew}}
+            <p class="fpf-muted">{{#str}} enrolments_desc, block_fpfacilitador {{/str}}</p>
+            {{/hasnew}}
+            {{#hasrows}}
+            <div class="fpf-scroll4" tabindex="0" aria-label="{{#str}} enrolments, block_fpfacilitador {{/str}}">
+                <table class="fpf-enrol-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}} firstname {{/str}}</th>
+                            <th scope="col">{{#str}} lastname {{/str}}</th>
+                            <th scope="col">{{#str}} enroldate, block_fpfacilitador {{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                        <tr {{#isnew}}class="fpf-row-new"{{/isnew}}>
+                            <td>{{firstname}}</td>
+                            <td>{{lastname}}</td>
+                            <td>{{date}}{{#isnew}} <span class="fpf-badge fpf-badge-new">{{#str}} enrolments_newbadge, block_fpfacilitador {{/str}}</span>{{/isnew}}</td>
+                        </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+            </div>
+            <p class="fpf-muted fpf-small">{{#str}} enrolments_total, block_fpfacilitador, {{total}} {{/str}}</p>
+            {{/hasrows}}
+            {{^hasrows}}
+            <p class="fpf-muted">{{#str}} enrolments_none, block_fpfacilitador {{/str}}</p>
+            {{/hasrows}}
+        </section>
+        {{/enrolments}}
+        {{#centre}}
+        <section class="fpf-entry fpf-entry-inactivity">
+            <h3 class="fpf-entry-title">{{#str}} centreinactivity, block_fpfacilitador {{/str}}</h3>
+            <p class="fpf-muted">{{#str}} centreinactivity_desc, block_fpfacilitador {{/str}}</p>
+            {{#centres}}
+            <h4 class="fpf-course-title">{{name}}</h4>
+            <ul class="fpf-counts">
+                {{#filters}}
+                <li>
+                    <a href="{{url}}" class="fpf-count-link">
+                        <span class="fpf-count-label">{{label}}</span>
+                        <span class="fpf-badge {{#hascount}}fpf-badge-alert{{/hascount}}">{{count}}</span>
+                    </a>
+                </li>
+                {{/filters}}
+            </ul>
+            <a href="{{url}}" class="btn btn-primary btn-sm">{{#str}} opencentre, block_fpfacilitador {{/str}}</a>
+            {{/centres}}
+            {{#all}}
+            <a href="{{allurl}}" class="btn btn-primary btn-sm">{{#str}} opencentre, block_fpfacilitador {{/str}}</a>
+            {{/all}}
+        </section>
+        {{/centre}}
+        <section class="fpf-entry fpf-entry-forums" data-region="fpf-forums">
+            <h3 class="fpf-entry-title">{{#str}} forums, block_fpfacilitador {{/str}}</h3>
+            <p class="fpf-muted">{{#str}} forums_desc, block_fpfacilitador {{/str}}</p>
+            <div class="fpf-tools">
+                <button type="button" class="btn btn-primary btn-sm" data-action="fpf-forums-start">{{#str}} forums_check, block_fpfacilitador {{/str}}</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="fpf-forums-cancel" hidden>{{#str}} cancel {{/str}}</button>
+                <select class="custom-select form-select fpf-select" data-action="fpf-forums-filter" aria-label="{{#str}} forums_show, block_fpfacilitador {{/str}}">
+                    <option value="pending">{{#str}} forums_filter_pending, block_fpfacilitador {{/str}}</option>
+                    <option value="all">{{#str}} forums_filter_all, block_fpfacilitador {{/str}}</option>
+                </select>
+            </div>
+            <label class="fpf-check">
+                <input type="checkbox" data-action="fpf-forums-auto" {{#forumsauto}}checked{{/forumsauto}}>
+                {{#str}} forums_auto, block_fpfacilitador {{/str}}
+            </label>
+            <p class="fpf-summary" data-region="fpf-forums-summary"></p>
+            <p class="fpf-muted" data-region="fpf-forums-status" role="status" aria-live="polite"></p>
+            <div class="fpf-forums-results" data-region="fpf-forums-results"></div>
+            <p class="fpf-muted fpf-small">{{#str}} forums_note, block_fpfacilitador {{/str}}</p>
+        </section>
+        {{#footer}}{{> block_fpfacilitador/footer }}{{/footer}}
+    </div>
+</details>

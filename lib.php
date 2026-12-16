@@ -35,5 +35,11 @@ function block_fpfacilitador_user_preferences() {
             'default' => false,
             'permissioncallback' => [core_user::class, 'is_current_user'],
         ],
+        \block_fpfacilitador\privacy\provider::PREF_COLLAPSED => [
+            'type' => PARAM_BOOL,
+            'null' => NULL_NOT_ALLOWED,
+            'default' => false,
+            'permissioncallback' => [core_user::class, 'is_current_user'],
+        ],
     ];
 }

@@ -218,6 +218,14 @@ define(['core/ajax', 'core/templates', 'core/str', 'core/notification'], functio
         });
 
         this.summary.textContent = this.strings.summary.replace('{$a}', unread);
+        // Número visible también con el bloque plegado.
+        var bar = this.root.querySelector('[data-region="fpf-bar-forums"]');
+        var barcount = this.root.querySelector('[data-region="fpf-bar-forums-count"]');
+        if (bar && barcount && state.done) {
+            barcount.textContent = unread;
+            barcount.classList.toggle('fpf-badge-alert', unread > 0);
+            bar.hidden = false;
+        }
         var context = {
             courses: courses,
             untracked: untracked,

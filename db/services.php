@@ -32,4 +32,11 @@ $functions = [
         'ajax' => true,
         'loginrequired' => true,
     ],
+    'block_fpfacilitador_mark_enrolments_seen' => [
+        'classname' => \block_fpfacilitador\external\mark_enrolments_seen::class,
+        'description' => 'Registra que el docente ha visto las altas del curso.',
+        'type' => 'write',
+        'ajax' => true,
+        'loginrequired' => true,
+    ],
 ];

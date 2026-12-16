@@ -12,7 +12,7 @@ herramientas que hasta ahora ofrecía la extensión de Chrome «Facilitador fpvi
 > proyecto [Moodle-Notificador-de-Inactividad](https://github.com/Profexzgz/Moodle-Notificador-de-Inactividad)
 > de [Profexzgz](https://github.com/Profexzgz).
 
-Versión **0.1** (alfa). Compatible con **Moodle 4.5 a 5.3**.
+Versión **0.2** (alfa). Compatible con **Moodle 4.5 a 5.3**.
 
 ## Qué hace
 
@@ -30,6 +30,34 @@ El bloque muestra dos entradas.
 - **Historial** común a todo el profesorado del curso, guardado en la base de datos de Moodle. Un
   aviso cuenta como enviado cuando el borrador deja de serlo en `local_mail`, sin tener que
   confirmarlo a mano. Por defecto se excluye a quien ya recibió un aviso o tiene un borrador pendiente.
+
+### Inactividad del centro (curso «Jefaturas Virtuales»)
+
+- Al entrar en el curso de jefaturas, cada jefatura ve el alumnado de **su centro** que no ha
+  entrado en **ninguno** de los módulos (cursos visibles del centro) en los que está matriculado.
+  Se usa su acceso más reciente a cualquiera de ellos, con los mismos tres filtros.
+- El centro es la categoría raíz en la que la persona tiene el rol de jefatura (en la categoría o en
+  uno de sus cursos), igual que en `local_gestionprof`. La gestión del sitio puede elegir cualquier centro.
+- Detalle por estudiante (módulos y último acceso a cada uno) y descarga en CSV.
+
+### Altas (solo en los cursos)
+
+- Lista el alumnado del curso de la **última alta a la primera**, con nombre, apellidos y fecha de alta.
+- Se ven **4 filas**; para ver el resto hay que desplazarse.
+- Las altas producidas desde la última visita del docente aparecen resaltadas como «Nueva». Al ver la
+  sección (bloque desplegado) se registra la visita, y en la siguiente solo queda el listado. La
+  primera vez se marcan como nuevas las de los últimos 7 días (`recentdays`).
+
+### Quién cuenta como alumnado
+
+Matrícula activa, cuenta no suspendida y rol de alumnado en el curso. **Nunca se incluye profesorado**:
+se excluye a quien tenga un nombre de usuario con los prefijos configurados (`prof` por defecto) o un
+rol de profesorado, gestión o jefatura en cualquier contexto.
+
+### Bloque plegable
+
+El bloque puede quedar en **una única línea** (título, resumen de inactividad, altas nuevas, foros y
+Ayuda) o desplegarse con toda la información. Cada usuario mantiene su elección.
 
 ### Foros (en los cursos y en el Área personal)
 
@@ -108,7 +136,10 @@ Ruta: **Administración del sitio > Plugins > Bloques > Facilitador FP Virtual**
 | `license` | CC BY-NC-SA 4.0 | Licencia que se muestra junto a la versión |
 | `jefaturarole` | `jefatura-estudios` | Rol de jefatura de estudios |
 | `studentroles` | Roles de arquetipo *student* | Quién cuenta como alumnado |
+| `excludedprefixes` | `prof` | Prefijos de usuario que nunca son alumnado |
+| `jefaturascourse` | (vacío) | Curso de jefaturas; si está vacío se usa `local_gestionprof/cursojefaturas` o `jefaturas_virtuales` |
 | `mindays` / `maxdays` | 7 / 10 | Límites de los filtros de inactividad |
+| `recentdays` | 7 | Altas marcadas como nuevas la primera vez |
 | `defaultsubject` / `defaultmessage` | Textos de la extensión | Aviso por defecto; `[NombreDelMódulo]` se sustituye por el curso |
 
 ## Diferencias con la extensión de Chrome

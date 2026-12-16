@@ -50,6 +50,11 @@ class access {
         if ($courseid == SITEID || !isloggedin() || isguestuser()) {
             return false;
         }
+        // En «Jefaturas Virtuales» las jefaturas están matriculadas como alumnado: lo ve
+        // quien tenga algún centro que consultar (jefatura o gestión del sitio).
+        if (centres::is_jefaturas_course($courseid)) {
+            return !empty(centres::for_user($userid));
+        }
         return has_capability(self::CAP_VIEW, context_course::instance($courseid), $userid);
     }
 

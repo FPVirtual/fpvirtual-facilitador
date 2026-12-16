@@ -1,0 +1,56 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_fpfacilitador/centro_student
+
+    Módulos del centro de un estudiante y su último acceso a cada uno.
+
+    Example context (json):
+    {
+        "centrename": "IES Ejemplo",
+        "profileurl": "#",
+        "backurl": "#",
+        "courses": [{"name": "Módulo 1", "url": "#", "lastaccess": "Nunca", "days": "-"}],
+        "footer": {"release": "0.1", "licensename": "CC BY-NC-SA 4.0", "licenseurl": "#", "licenseicon": "#"}
+    }
+}}
+<div class="block_fpfacilitador-page">
+    <p class="fpf-muted">{{#str}} studentmodules_desc, block_fpfacilitador, {{centrename}} {{/str}}</p>
+    <p><a href="{{profileurl}}">{{#str}} viewprofile {{/str}}</a></p>
+    <div class="table-responsive">
+        <table class="generaltable table table-sm fpf-table">
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} modules, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} lastaccess, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} days, block_fpfacilitador {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#courses}}
+                <tr>
+                    <td><a href="{{url}}">{{name}}</a></td>
+                    <td>{{lastaccess}}</td>
+                    <td>{{days}}</td>
+                </tr>
+                {{/courses}}
+            </tbody>
+        </table>
+    </div>
+    <p><a class="btn btn-secondary btn-sm" href="{{backurl}}">{{#str}} back {{/str}}</a></p>
+    {{#footer}}{{> block_fpfacilitador/footer }}{{/footer}}
+</div>

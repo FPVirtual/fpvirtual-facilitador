@@ -145,16 +145,88 @@
 .block_fpfacilitador-page {
     padding-bottom: 2rem;
 }
-/* Enlace de ayuda: pequeño, arriba a la derecha. */
-.block_fpfacilitador .block_fpfacilitador-content {
-    padding-top: 1.1rem;
+/* Bloque plegable: una única línea con título, resumen y ayuda. */
+.block_fpfacilitador .fpf-collapsible > summary {
+    list-style: none;
 }
+.block_fpfacilitador .fpf-collapsible > summary::-webkit-details-marker {
+    display: none;
+}
+.block_fpfacilitador .fpf-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    cursor: pointer;
+    padding: 0.15rem 0;
+}
+.block_fpfacilitador .fpf-bar-title {
+    font-weight: 700;
+    font-size: 1rem;
+}
+.block_fpfacilitador .fpf-bar-info {
+    font-size: 0.82rem;
+    color: #5f6b7d;
+}
+.block_fpfacilitador .fpf-bar-info[hidden] {
+    display: none;
+}
+/* Ayuda: letra pequeña, a la derecha de la línea. */
 .block_fpfacilitador .fpf-help {
-    position: absolute;
-    top: 0;
-    right: 0;
+    margin-left: auto;
     font-size: 0.72rem;
-    line-height: 1;
+}
+.block_fpfacilitador .fpf-bar-toggle::before {
+    content: "\25B8";
+    display: inline-block;
+    transition: transform 0.15s;
+}
+.block_fpfacilitador .fpf-collapsible[open] .fpf-bar-toggle::before {
+    transform: rotate(90deg);
+}
+.block_fpfacilitador .fpf-collapsible[open] > .fpf-bar {
+    margin-bottom: 0.75rem;
+}
+/* Altas: tabla con 4 filas visibles y desplazamiento para el resto. */
+.block_fpfacilitador .fpf-scroll4 {
+    max-height: calc(1.9rem * 5);
+    overflow-y: auto;
+    border: 1px solid #e3e7ee;
+    border-radius: 0.3rem;
+}
+.block_fpfacilitador .fpf-enrol-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+.block_fpfacilitador .fpf-enrol-table th,
+.block_fpfacilitador .fpf-enrol-table td {
+    height: 1.9rem;
+    padding: 0 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-bottom: 1px solid #f0f2f6;
+    text-align: left;
+}
+.block_fpfacilitador .fpf-enrol-table thead th {
+    position: sticky;
+    top: 0;
+    background: #f7f9fc;
+    z-index: 1;
+}
+.block_fpfacilitador .fpf-row-new td {
+    background: #eefbf1;
+    font-weight: 600;
+}
+.block_fpfacilitador .fpf-badge-new {
+    background: #dff5e5;
+    color: #19672e;
+}
+.block_fpfacilitador .fpf-new-notice {
+    color: #19672e;
+    font-weight: 600;
+    margin: 0.25rem 0 0.5rem;
 }
 /* Versión y licencia: pequeñas, abajo a la derecha. */
 .block_fpfacilitador .fpf-footer,
