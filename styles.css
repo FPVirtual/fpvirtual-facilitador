@@ -145,6 +145,17 @@
 .block_fpfacilitador-page {
     padding-bottom: 2rem;
 }
+/* Enlace de ayuda: pequeño, arriba a la derecha. */
+.block_fpfacilitador .block_fpfacilitador-content {
+    padding-top: 1.1rem;
+}
+.block_fpfacilitador .fpf-help {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.72rem;
+    line-height: 1;
+}
 /* Versión y licencia: pequeñas, abajo a la derecha. */
 .block_fpfacilitador .fpf-footer,
 .block_fpfacilitador-page .fpf-footer {

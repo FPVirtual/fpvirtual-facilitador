@@ -27,6 +27,9 @@ class branding {
     /** @var string[] Licencias admitidas. */
     public const LICENSES = ['by', 'by-sa', 'by-nc', 'by-nc-sa'];
 
+    /** @var string Extensión de Chrome en la que se basa el plugin. */
+    public const EXTENSION_URL = 'https://chromewebstore.google.com/detail/abpofjlabipkaacmbcffbfcijkmmplkj';
+
     /** @var string Licencia por defecto. */
     public const DEFAULT_LICENSE = 'by-nc-sa';
 

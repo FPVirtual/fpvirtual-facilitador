@@ -118,6 +118,8 @@ class block_fpfacilitador extends block_base {
             'uniqid' => $uniqid,
             'iscourse' => $iscourse,
             'footer' => branding::footer_data(),
+            'helpurl' => (new moodle_url('/blocks/fpfacilitador/ayuda.php',
+                $iscourse ? ['courseid' => $course->id] : []))->out(false),
             'forumsauto' => (bool) get_user_preferences(provider::PREF_FORUMS_AUTO, false),
         ];
         if ($iscourse) {
