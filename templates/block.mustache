@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_fpfacilitador/block
+
+    Contenido del bloque: entradas «Inactividad» (solo en cursos) y «Foros».
+
+    Example context (json):
+    {
+        "uniqid": "fpfacilitador123",
+        "iscourse": true,
+        "forumsauto": false,
+        "inactivity": {
+            "total": 3,
+            "url": "#",
+            "filters": [
+                {"filter": "high", "label": "Más de 10 días sin acceder", "count": 2, "hascount": true, "url": "#"},
+                {"filter": "mid", "label": "Entre 7 y 10 días sin acceder", "count": 0, "hascount": false, "url": "#"},
+                {"filter": "never", "label": "Nunca han accedido", "count": 1, "hascount": true, "url": "#"}
+            ]
+        },
+        "footer": {"release": "0.1", "licensename": "CC BY-NC-SA 4.0", "licenseurl": "#", "licenseicon": "#"}
+    }
+}}
+<div class="block_fpfacilitador-content" id="{{uniqid}}">
+    {{#iscourse}}
+    <section class="fpf-entry fpf-entry-inactivity">
+        <h3 class="fpf-entry-title">{{#str}} inactivity, block_fpfacilitador {{/str}}</h3>
+        <p class="fpf-muted">{{#str}} inactivity_desc, block_fpfacilitador {{/str}}</p>
+        {{#inactivity}}
+        <ul class="fpf-counts">
+            {{#filters}}
+            <li>
+                <a href="{{url}}" class="fpf-count-link">
+                    <span class="fpf-count-label">{{label}}</span>
+                    <span class="fpf-badge {{#hascount}}fpf-badge-alert{{/hascount}}">{{count}}</span>
+                </a>
+            </li>
+            {{/filters}}
+        </ul>
+        <a href="{{url}}" class="btn btn-primary btn-sm">{{#str}} openinactivity, block_fpfacilitador {{/str}}</a>
+        {{/inactivity}}
+    </section>
+    {{/iscourse}}
+    <section class="fpf-entry fpf-entry-forums" data-region="fpf-forums">
+        <h3 class="fpf-entry-title">{{#str}} forums, block_fpfacilitador {{/str}}</h3>
+        <p class="fpf-muted">{{#str}} forums_desc, block_fpfacilitador {{/str}}</p>
+        <div class="fpf-tools">
+            <button type="button" class="btn btn-primary btn-sm" data-action="fpf-forums-start">{{#str}} forums_check, block_fpfacilitador {{/str}}</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="fpf-forums-cancel" hidden>{{#str}} cancel {{/str}}</button>
+            <select class="custom-select form-select fpf-select" data-action="fpf-forums-filter" aria-label="{{#str}} forums_show, block_fpfacilitador {{/str}}">
+                <option value="pending">{{#str}} forums_filter_pending, block_fpfacilitador {{/str}}</option>
+                <option value="all">{{#str}} forums_filter_all, block_fpfacilitador {{/str}}</option>
+            </select>
+        </div>
+        <label class="fpf-check">
+            <input type="checkbox" data-action="fpf-forums-auto" {{#forumsauto}}checked{{/forumsauto}}>
+            {{#str}} forums_auto, block_fpfacilitador {{/str}}
+        </label>
+        <p class="fpf-summary" data-region="fpf-forums-summary"></p>
+        <p class="fpf-muted" data-region="fpf-forums-status" role="status" aria-live="polite"></p>
+        <div class="fpf-forums-results" data-region="fpf-forums-results"></div>
+        <p class="fpf-muted fpf-small">{{#str}} forums_note, block_fpfacilitador {{/str}}</p>
+    </section>
+    {{#footer}}{{> block_fpfacilitador/footer }}{{/footer}}
+</div>

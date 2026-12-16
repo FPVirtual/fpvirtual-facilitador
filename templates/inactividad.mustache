@@ -1,0 +1,155 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_fpfacilitador/inactividad
+
+    Página de inactividad de un curso.
+
+    Example context (json):
+    {
+        "coursename": "Curso 1",
+        "filterlabel": "Más de 10 días sin acceder",
+        "tabs": [{"label": "Más de 10 días sin acceder", "count": 2, "url": "#", "active": true}],
+        "hasstudents": true,
+        "students": [{"fullname": "Ana Pérez", "profileurl": "#", "lastaccess": "01/12/26, 10:00", "days": 15,
+                      "hasdays": true, "notified": "", "pending": false}],
+        "hasdrafts": false, "drafts": [],
+        "hassent": false, "sent": [],
+        "clearurl": "",
+        "cannotify": true, "mailunavailable": false, "mailnotenrolled": false,
+        "form": "<form></form>",
+        "footer": {"release": "0.1", "licensename": "CC BY-NC-SA 4.0", "licenseurl": "#", "licenseicon": "#"}
+    }
+}}
+<div class="block_fpfacilitador-page">
+    <p class="fpf-muted">{{#str}} inactivity_page_desc, block_fpfacilitador, {{coursename}} {{/str}}</p>
+
+    <nav class="fpf-tabs" aria-label="{{#str}} inactivity, block_fpfacilitador {{/str}}">
+        {{#tabs}}
+        <a href="{{url}}" class="fpf-tab {{#active}}fpf-tab-active{{/active}}" {{#active}}aria-current="page"{{/active}}>
+            {{label}} <span class="fpf-badge {{#count}}fpf-badge-alert{{/count}}">{{count}}</span>
+        </a>
+        {{/tabs}}
+    </nav>
+
+    <h3>{{filterlabel}}</h3>
+    {{#hasstudents}}
+    <div class="table-responsive">
+        <table class="generaltable table table-sm fpf-table">
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} fullname {{/str}}</th>
+                    <th scope="col">{{#str}} lastaccess, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} days, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} noticestatus, block_fpfacilitador {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#students}}
+                <tr>
+                    <td><a href="{{profileurl}}">{{fullname}}</a></td>
+                    <td>{{lastaccess}}</td>
+                    <td>{{#hasdays}}{{days}}{{/hasdays}}{{^hasdays}}-{{/hasdays}}</td>
+                    <td>
+                        {{#pending}}<span class="fpf-badge fpf-badge-unknown">{{#str}} status_pending, block_fpfacilitador {{/str}}</span>{{/pending}}
+                        {{#notified}}<span class="fpf-badge">{{#str}} status_notified, block_fpfacilitador, {{notified}} {{/str}}</span>{{/notified}}
+                    </td>
+                </tr>
+                {{/students}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasstudents}}
+    {{^hasstudents}}
+    <p class="fpf-muted">{{#str}} nostudents, block_fpfacilitador {{/str}}</p>
+    {{/hasstudents}}
+
+    {{#cannotify}}
+    <h3>{{#str}} noticeheading, block_fpfacilitador {{/str}}</h3>
+    {{#mailunavailable}}<div class="alert alert-warning">{{#str}} errormailnotavailable, block_fpfacilitador {{/str}}</div>{{/mailunavailable}}
+    {{#mailnotenrolled}}<div class="alert alert-warning">{{#str}} errormailnotenrolled, block_fpfacilitador {{/str}}</div>{{/mailnotenrolled}}
+    {{#form}}
+    <p class="fpf-muted">{{#str}} noticehelp, block_fpfacilitador {{/str}}</p>
+    {{{form}}}
+    {{/form}}
+    {{/cannotify}}
+
+    {{#hasdrafts}}
+    <h3>{{#str}} pendingdrafts, block_fpfacilitador {{/str}}</h3>
+    <p class="fpf-muted">{{#str}} pendingdrafts_desc, block_fpfacilitador {{/str}}</p>
+    <div class="table-responsive">
+        <table class="generaltable table table-sm fpf-table">
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} sender, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} filter, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} recipients, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} date {{/str}}</th>
+                    <th scope="col"><span class="sr-only visually-hidden">{{#str}} actions {{/str}}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#drafts}}
+                <tr>
+                    <td>{{sender}}</td>
+                    <td>{{filter}}</td>
+                    <td>{{recipients}}</td>
+                    <td>{{time}}</td>
+                    <td>
+                        {{#openurl}}<a class="btn btn-secondary btn-sm" href="{{openurl}}">{{#str}} opendraft, block_fpfacilitador {{/str}}</a>{{/openurl}}
+                        {{#discardurl}}<a class="btn btn-secondary btn-sm" href="{{discardurl}}">{{#str}} discarddraft, block_fpfacilitador {{/str}}</a>{{/discardurl}}
+                    </td>
+                </tr>
+                {{/drafts}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasdrafts}}
+
+    <h3>{{#str}} history, block_fpfacilitador {{/str}}</h3>
+    {{#hassent}}
+    <div class="table-responsive">
+        <table class="generaltable table table-sm fpf-table">
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} student, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} filter, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} sender, block_fpfacilitador {{/str}}</th>
+                    <th scope="col">{{#str}} sentdate, block_fpfacilitador {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#sent}}
+                <tr>
+                    <td>{{student}}</td>
+                    <td>{{filter}}</td>
+                    <td>{{sender}}</td>
+                    <td>{{time}}</td>
+                </tr>
+                {{/sent}}
+            </tbody>
+        </table>
+    </div>
+    {{/hassent}}
+    {{^hassent}}
+    <p class="fpf-muted">{{#str}} nohistory, block_fpfacilitador {{/str}}</p>
+    {{/hassent}}
+    <p class="fpf-muted fpf-small">{{#str}} history_desc, block_fpfacilitador {{/str}}</p>
+    {{#clearurl}}<a class="btn btn-secondary btn-sm" href="{{clearurl}}">{{#str}} clearhistory, block_fpfacilitador {{/str}}</a>{{/clearurl}}
+
+    {{#footer}}{{> block_fpfacilitador/footer }}{{/footer}}
+</div>

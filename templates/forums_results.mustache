@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_fpfacilitador/forums_results
+
+    Resultado de la consulta de foros, agrupado por curso.
+
+    Example context (json):
+    {
+        "warnings": [{"text": "Resultado parcial"}],
+        "untracked": 1,
+        "nothingpending": false,
+        "courses": [
+            {"name": "Curso 1", "url": "#", "error": "", "empty": false,
+             "forums": [
+                {"name": "Avisos", "url": "#", "tracked": true, "unread": 3},
+                {"name": "Dudas", "url": "#", "tracked": false, "unread": 0}
+             ]}
+        ]
+    }
+}}
+{{#warnings}}
+<p class="fpf-notice">{{text}}</p>
+{{/warnings}}
+{{#untracked}}
+<p class="fpf-notice">{{#str}} forums_untracked_notice, block_fpfacilitador, {{untracked}} {{/str}}</p>
+{{/untracked}}
+{{#nothingpending}}
+<p class="fpf-muted">{{#str}} forums_nothingpending, block_fpfacilitador {{/str}}</p>
+{{/nothingpending}}
+{{#courses}}
+<section class="fpf-course">
+    <h4 class="fpf-course-title"><a href="{{url}}">{{name}}</a></h4>
+    {{#error}}<p class="fpf-notice">{{error}}</p>{{/error}}
+    <ul class="fpf-forum-list">
+        {{#forums}}
+        <li>
+            <a href="{{url}}">{{name}}</a>
+            {{#tracked}}<span class="fpf-badge {{#unread}}fpf-badge-alert{{/unread}}">{{unread}}</span>{{/tracked}}
+            {{^tracked}}<span class="fpf-badge fpf-badge-unknown">{{#str}} forums_untracked, block_fpfacilitador {{/str}}</span>{{/tracked}}
+        </li>
+        {{/forums}}
+    </ul>
+    {{#empty}}<p class="fpf-muted">{{#str}} forums_none, block_fpfacilitador {{/str}}</p>{{/empty}}
+</section>
+{{/courses}}

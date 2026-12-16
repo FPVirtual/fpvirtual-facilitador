@@ -1,0 +1,170 @@
+/* Bloque Facilitador FP Virtual Aragón. Estilos propios para no depender de las
+   clases de Bootstrap 4 (Moodle 4.5) ni de Bootstrap 5 (Moodle 5.x). */
+.block_fpfacilitador .block_fpfacilitador-content,
+.block_fpfacilitador-page {
+    position: relative;
+    font-size: 0.9rem;
+}
+.block_fpfacilitador .block_fpfacilitador-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    padding-bottom: 1.4rem;
+}
+.block_fpfacilitador .fpf-entry {
+    border: 1px solid #e3e7ee;
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem;
+    background: #fff;
+}
+.block_fpfacilitador .fpf-entry-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+.block_fpfacilitador .fpf-muted,
+.block_fpfacilitador-page .fpf-muted {
+    color: #5f6b7d;
+    margin: 0.25rem 0 0.5rem;
+}
+.block_fpfacilitador .fpf-small,
+.block_fpfacilitador-page .fpf-small {
+    font-size: 0.78rem;
+}
+.block_fpfacilitador .fpf-counts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+}
+.block_fpfacilitador .fpf-count-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #f0f2f6;
+}
+.block_fpfacilitador .fpf-badge,
+.block_fpfacilitador-page .fpf-badge {
+    display: inline-block;
+    min-width: 1.6rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 1rem;
+    background: #edf1ff;
+    color: #2a47b5;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+.block_fpfacilitador .fpf-badge-alert,
+.block_fpfacilitador-page .fpf-badge-alert {
+    background: #fde8e8;
+    color: #9a2020;
+}
+.block_fpfacilitador .fpf-badge-unknown,
+.block_fpfacilitador-page .fpf-badge-unknown {
+    background: #fff3d9;
+    color: #6f4c14;
+    font-weight: 600;
+}
+.block_fpfacilitador .fpf-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+.block_fpfacilitador .fpf-select {
+    width: auto;
+    max-width: 100%;
+}
+.block_fpfacilitador .fpf-check {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-size: 0.82rem;
+    margin: 0.25rem 0;
+}
+.block_fpfacilitador .fpf-summary {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0.5rem 0 0;
+}
+.block_fpfacilitador .fpf-forums-results {
+    max-height: 420px;
+    overflow: auto;
+}
+.block_fpfacilitador .fpf-course {
+    border-top: 1px solid #e3e7ee;
+    padding: 0.5rem 0;
+}
+.block_fpfacilitador .fpf-course-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+.block_fpfacilitador .fpf-forum-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.block_fpfacilitador .fpf-forum-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+}
+.block_fpfacilitador .fpf-notice,
+.block_fpfacilitador-page .fpf-notice {
+    padding: 0.4rem 0.6rem;
+    margin: 0.4rem 0;
+    border-radius: 0.3rem;
+    background: #fff9e9;
+    border: 1px solid #f3e4be;
+    color: #6f4c14;
+    font-size: 0.8rem;
+}
+.block_fpfacilitador-page .fpf-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+.block_fpfacilitador-page .fpf-tab {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #dfe5ee;
+    border-radius: 0.4rem;
+    text-decoration: none;
+}
+.block_fpfacilitador-page .fpf-tab-active {
+    border-color: #2a47b5;
+    box-shadow: inset 0 -3px 0 #2a47b5;
+    font-weight: 700;
+}
+.block_fpfacilitador-page {
+    padding-bottom: 2rem;
+}
+/* Versión y licencia: pequeñas, abajo a la derecha. */
+.block_fpfacilitador .fpf-footer,
+.block_fpfacilitador-page .fpf-footer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    line-height: 1;
+    color: #8a95a8;
+}
+.block_fpfacilitador .fpf-footer img,
+.block_fpfacilitador-page .fpf-footer img {
+    display: block;
+    width: 80px;
+    height: 15px;
+}
+/* Bloque recolocado encima del contenido del curso. */
+.block_fpfacilitador.fpf-relocated {
+    margin-bottom: 1.5rem;
+}
